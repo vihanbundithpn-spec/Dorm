@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ລະບົບຄຸ້ມຄອງຫໍພັກ - ພະແນກກິດຈະການນັກສຶກສາ</title>
+    <!-- ໂຫຼດ Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ໂຫຼດ Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ໂຫຼດຟອນພາສາລາວ Noto Sans Lao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Lao', sans-serif;
+            background-color: #f8fafc;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-700 min-h-screen flex flex-col">
+
+    <!-- ========================================== -->
+    <!-- ໜ້າທຳອິດ: ເລືອກສູນ / ຫໍພັກ (Landing Page)   -->
+    <!-- ========================================== -->
+    <div id="landing-page" class="flex-1 flex flex-col items-center justify-center px-4 py-12 bg-gradient-to-b from-slate-50 via-indigo-50/40 to-slate-100">
+        <div class="max-w-4xl w-full text-center space-y-8">
+            <div class="space-y-3">
+                <div class="inline-flex items-center justify-center p-4 bg-indigo-600 text-white rounded-2xl shadow-lg shadow-indigo-200 mb-2">
+                    <i data-lucide="graduation-cap" class="w-10 h-10"></i>
+                </div>
+                <h2 class="text-lg sm:text-2xl font-semibold text-indigo-700 tracking-wide">
+                    ພະແນກກິດຈະການນັກສຶກສາ
+                </h2>
+                <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight">
+                    ລະບົບຄຸ້ມຄອງຫໍພັກ
+                </h1>
+                <p class="text-sm sm:text-base text-slate-500 max-w-xl mx-auto pt-1">
+                    ກະລຸນາເລືອກສູນ ຫຼື ຫໍພັກທີ່ທ່ານຕ້ອງການກວດສອບ ແລະ ຈັດການຂໍ້ມູນການເຂົ້າ-ອອກ
+                </p>
+            </div>
+
+            <div id="landing-dorm-cards" class="max-w-2xl mx-auto flex flex-col gap-3.5 text-left pt-2"></div>
+
+            <div class="pt-4 flex flex-col items-center gap-2">
+                <div id="landing-auth-bar" class="inline-flex items-center gap-2"></div>
+                <p class="text-xs text-slate-400">ຜູ້ໃຊ້ທົ່ວໄປສາມາດກົດເລືອກສູນເພື່ອເບິ່ງຂໍ້ມູນໄດ້ທັນທີ • ການແກ້ໄຂຂໍ້ມູນຕ້ອງເຂົ້າສູ່ລະບົບ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ໜ້າຈັດການຂໍ້ມູນຫໍພັກ (Dashboard View)       -->
+    <!-- ========================================== -->
+    <div id="dashboard-view" class="hidden flex-1 flex-col">
+        <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <button onclick="goBackToHome()" title="ກັບໄປໜ້າທຳອິດ" class="p-2.5 bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 rounded-xl transition-colors flex items-center gap-1.5 text-sm font-medium">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                            <span>ເລືອກສູນອື່ນ</span>
+                        </button>
+                        <div class="h-8 w-[1px] bg-slate-200 hidden sm:block"></div>
+                        <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-200">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <p class="text-[11px] sm:text-xs font-semibold text-indigo-600">ພະແນກກິດຈະການນັກສຶກສາ • ລະບົບຄຸ້ມຄອງຫໍພັກ</p>
+                                <span id="role-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">ໂໝດເບິ່ງຂໍ້ມູນ</span>
+                            </div>
+                            <h1 id="header-dorm-name" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">ຫໍພັກຍິງ ມິດຕະພາບ</h1>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                        <div id="admin-room-controls" class="hidden items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80">
+                            <button onclick="addRoomToDorm()" title="ເພີ່ມຫ້ອງໃໝ່ໃນສູນນີ້" class="flex items-center gap-1 px-2.5 py-1.5 hover:bg-white text-slate-700 hover:text-indigo-600 rounded-lg text-xs font-semibold transition-all">
+                                <i data-lucide="plus-square" class="w-3.5 h-3.5 text-indigo-600"></i>
+                                <span>ເພີ່ມຫ້ອງ</span>
+                            </button>
+                            <div class="w-[1px] h-4 bg-slate-300 mx-0.5"></div>
+                            <button onclick="removeLastRoomFromDorm()" title="ລົບຫ້ອງສຸດທ້າຍອອກ" class="flex items-center gap-1 px-2.5 py-1.5 hover:bg-white text-slate-700 hover:text-rose-600 rounded-lg text-xs font-semibold transition-all">
+                                <i data-lucide="minus-square" class="w-3.5 h-3.5 text-rose-500"></i>
+                                <span>ລົບຫ້ອງ</span>
+                            </button>
+                        </div>
+                        <button onclick="openAllResidentsModal()" class="flex items-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium transition-colors">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            <span>ລາຍຊື່ທັງໝົດ</span>
+                        </button>
+                        <button id="admin-checkin-btn" onclick="openCheckInModal()" class="hidden items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium shadow-sm shadow-indigo-200 transition-all">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            <span>ເພີ່ມຜູ້ເຂົ້າພັກໃໝ່</span>
+                        </button>
+                        <button id="dashboard-login-btn" onclick="openLoginModal()" class="flex items-center gap-2 px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 rounded-xl text-sm font-semibold transition-colors">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            <span>ເຂົ້າສູ່ລະບົບ (Admin)</span>
+                        </button>
+                        <button id="dashboard-logout-btn" onclick="handleLogout()" class="hidden items-center gap-1.5 px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl text-xs font-semibold transition-colors" title="ອອກຈາກລະບົບຜູ້ດູແລ">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>ອອກຈາກລະບົບ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 w-full">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm divide-y divide-slate-100 overflow-hidden">
+                <div class="px-4 py-3.5 flex items-center justify-between hover:bg-slate-50/70 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="door-closed" class="w-4 h-4"></i></span>
+                        <span class="text-sm font-medium text-slate-700">ຈຳນວນຫ້ອງທັງໝົດ</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 text-right">
+                        <span class="text-lg font-bold text-slate-900" id="stat-total-rooms">30</span>
+                        <span class="text-xs text-slate-500" id="stat-total-capacity">ຫ້ອງ (ລວມ 150 ຕຽງ)</span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-3.5 flex items-center justify-between hover:bg-slate-50/70 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><i data-lucide="bed-double" class="w-4 h-4"></i></span>
+                        <span class="text-sm font-medium text-slate-700">ຜູ້ພັກປັດຈຸບັນ / ຕຽງວ່າງ</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 text-right">
+                        <span class="text-lg font-bold text-slate-900" id="stat-occupied-beds">0</span>
+                        <span class="text-xs text-emerald-600 font-medium" id="stat-available-beds">/ ວ່າງ 150 ຕຽງ</span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-3.5 flex items-center justify-between hover:bg-slate-50/70 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 bg-teal-50 text-teal-600 rounded-xl"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+                        <span class="text-sm font-medium text-slate-700">ຊຳລະເງິນແລ້ວ</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 text-right">
+                        <span class="text-lg font-bold text-teal-600" id="stat-paid-count">0</span>
+                        <span class="text-xs text-slate-500">ຄົນ</span>
+                    </div>
+                </div>
+
+                <div class="px-4 py-3.5 flex items-center justify-between hover:bg-slate-50/70 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 bg-rose-50 text-rose-600 rounded-xl"><i data-lucide="alert-circle" class="w-4 h-4"></i></span>
+                        <span class="text-sm font-medium text-slate-700">ຄ້າງຊຳລະເງິນ</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5 text-right">
+                        <span class="text-lg font-bold text-rose-600" id="stat-unpaid-count">0</span>
+                        <span class="text-xs text-slate-500">ຄົນ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <span class="text-sm font-semibold text-slate-700">ກັ່ນຕອງສະຖານະຫ້ອງ:</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition-colors">ທັງໝົດ (30)</button>
+                    <button onclick="setFilter('available')" id="filter-available" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">ຫ້ອງຍັງວ່າງ</button>
+                    <button onclick="setFilter('full')" id="filter-full" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">ຫ້ອງເຕັມ</button>
+                    <button onclick="setFilter('unpaid')" id="filter-unpaid" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">ມີຜູ້ຄ້າງຊຳລະ</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span id="current-dorm-title">ລາຍການຫ້ອງພັກ</span>
+                    </h2>
+                    <div class="flex items-center gap-4 text-xs text-slate-500">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> ວ່າງ</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> ມີຄົນພັກ</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span> ຫ້ອງເຕັມ</span>
+                    </div>
+                </div>
+                
+                <div id="rooms-grid" class="flex flex-col gap-3"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL 1: ລາຍລະອຽດຫ້ອງພັກ -->
+    <div id="room-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider" id="modal-dorm-name">ຊື່ຫໍພັກ</span>
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <span id="modal-room-title">ຫ້ອງ A01</span>
+                        <span id="modal-room-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-medium">0/5 ຄົນ</span>
+                    </h3>
+                </div>
+                <button onclick="closeRoomModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200/70 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 flex-1">
+                <div id="modal-bed-controls" class="hidden p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="p-2 bg-indigo-100 text-indigo-600 rounded-xl">
+                            <i data-lucide="bed-single" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500">ຈຳນວນຕຽງທັງໝົດໃນຫ້ອງນີ້</div>
+                            <div class="text-sm font-bold text-slate-900"><span id="modal-room-capacity">5</span> ຕຽງ</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustRoomBeds(-1)" class="flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 rounded-xl text-xs font-semibold transition-colors">
+                            <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                            <span>ລົບຕຽງ</span>
+                        </button>
+                        <button type="button" onclick="adjustRoomBeds(1)" class="flex items-center gap-1 px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-600 border border-slate-200 hover:border-indigo-200 rounded-xl text-xs font-semibold transition-colors">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>ເພີ່ມຕຽງ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <h4 class="text-sm font-semibold text-slate-700">ລາຍຊື່ຜູ້ພັກອາໄສໃນຫ້ອງນີ້</h4>
+                    <button id="modal-add-btn" onclick="openCheckInForCurrentRoom()" class="hidden items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-medium transition-colors">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>ເພີ່ມຜູ້ເຂົ້າພັກ</span>
+                    </button>
+                </div>
+
+                <div id="modal-occupants-list" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: ໜ້າຕ່າງເຂົ້າສູ່ລະບົບ (Admin Login) -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-indigo-400"></i>
+                    <span>ເຂົ້າສູ່ລະບົບຜູ້ດູແລ (Admin)</span>
+                </h3>
+                <button onclick="closeLoginModal()" class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-500">ກະລຸນາປ້ອນຊື່ຜູ້ໃຊ້ ແລະ ລະຫັດຜ່ານເພື່ອເປີດສິດການແກ້ໄຂຂໍ້ມູນຫໍພັກ</p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ຊື່ຜູ້ໃຊ້ (Username)</label>
+                    <input type="text" id="login-username" required placeholder="admin" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">ລະຫັດຜ່ານ (Password)</label>
+                    <input type="password" id="login-password" required placeholder="••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 px-3 py-2 rounded-xl border border-rose-200 font-medium">
+                    ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ!
+                </div>
+                <div class="bg-indigo-50/70 px-3 py-2 rounded-xl text-[11px] text-indigo-700 border border-indigo-100">
+                    <!--<strong>ຂໍ້ມູນທົດລອງ:</strong> ຊື່ຜູ້ໃຊ້ <code class="font-bold">admin</code> • ລະຫັດຜ່ານ <code class="font-bold">1234</code>-->
+                </div>
+                <div class="pt-1 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium transition-colors">ຍົກເລີກ</button>
+                    <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium shadow-sm transition-colors">ເຂົ້າສູ່ລະບົບ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ເພີ່ມຜູ້ເຂົ້າພັກໃໝ່ (Check-in Modal) -->
+    <div id="checkin-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-indigo-600 text-white flex items-center justify-between flex-shrink-0">
+                <h3 class="text-lg font-bold flex items-center gap-2">
+                    <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    <span>ເພີ່ມຜູ້ເຂົ້າພັກໃໝ່</span>
+                </h3>
+                <button onclick="closeCheckInModal()" class="p-1.5 text-indigo-100 hover:text-white hover:bg-indigo-500 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleCheckInSubmit(event)" class="p-6 overflow-y-auto space-y-4 flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-indigo-50/60 p-3.5 rounded-2xl border border-indigo-100">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ສູນ / ຫໍພັກ</label>
+                        <input type="hidden" id="form-dorm">
+                        <div id="form-dorm-display" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm font-bold text-indigo-700"></div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ເລືອກຫ້ອງພັກ (ທີ່ຍັງວ່າງ) <span class="text-rose-500">*</span></label>
+                        <select id="form-room" required class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">1. ຊື່ ແລະ ນາມສະກຸນ <span class="text-rose-500">*</span></label>
+                    <input type="text" id="form-name" required placeholder="ຕົວຢ່າງ: ທ້າວ ສົມພອນ ແສງຈັນ" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">2. ວັນເດືອນປີເກີດ (ເລືອກ ຫຼື ພິມໃສ່ເອງ) <span class="text-rose-500">*</span></label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <input type="text" id="form-dob-day" list="dob-days" required maxlength="2" pattern="(0?[1-9]|[12][0-9]|3[01])" placeholder="ວັນທີ (01-31)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <datalist id="dob-days"></datalist>
+                        </div>
+                        <div>
+                            <input type="text" id="form-dob-month" list="dob-months" required placeholder="ເດືອນ (01-12)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <datalist id="dob-months"></datalist>
+                        </div>
+                        <div>
+                            <input type="text" id="form-dob-year" list="dob-years" required maxlength="4" pattern="(19|20)\d{2}" placeholder="ປີເກີດ (1998)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <datalist id="dob-years"></datalist>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">3. ມາຈາກແຂວງ <span class="text-rose-500">*</span></label>
+                        <select id="form-province" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">-- ເລືອກແຂວງ --</option>
+                            <option value="ນະຄອນຫຼວງວຽງຈັນ">ນະຄອນຫຼວງວຽງຈັນ</option>
+                            <option value="ຜົ້ງສາລີ">ຜົ້ງສາລີ</option>
+                            <option value="ຫຼວງນ້ຳທາ">ຫຼວງນ້ຳທາ</option>
+                            <option value="ອຸດົມໄຊ">ອຸດົມໄຊ</option>
+                            <option value="ບໍ່ແກ້ວ">ບໍ່ແກ້ວ</option>
+                            <option value="ຫຼວງພະບາງ">ຫຼວງພະບາງ</option>
+                            <option value="ຫົວພັນ">ຫົວພັນ</option>
+                            <option value="ໄຊຍະບູລີ">ໄຊຍະບູລີ</option>
+                            <option value="ຊຽງຂວາງ">ຊຽງຂວາງ</option>
+                            <option value="ວຽງຈັນ">ວຽງຈັນ</option>
+                            <option value="ບໍລິຄຳໄຊ">ບໍລິຄຳໄຊ</option>
+                            <option value="ຄຳມ່ວນ">ຄຳມ່ວນ</option>
+                            <option value="ສະຫວັນນະເຂດ">ສະຫວັນນະເຂດ</option>
+                            <option value="ສາລະວັນ">ສາລະວັນ</option>
+                            <option value="ເຊກອງ">ເຊກອງ</option>
+                            <option value="ຈຳປາສັກ">ຈຳປາສັກ</option>
+                            <option value="ອັດຕະປື">ອັດຕະປື</option>
+                            <option value="ໄຊສົມບູນ">ໄຊສົມບູນ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">4. ຄະນະທີ່ຮຽນ <span class="text-rose-500">*</span></label>
+                        <select id="form-faculty" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">-- ເລືອກຄະນະ --</option>
+                            <option value="ຄະນະແພດສາດ">ແພດສາດ</option>
+                            <option value="ຄະນະທັນຕະແພດສາດ">ທັນຕະແພດສາດ</option>
+                            <option value="ຄະນະເພສັຊສາດ">ເພສັຊສາດ</option>
+                            <option value="ຄະນະພະຍາບານສາດ">ພະຍາບານສາດ</option>
+                            <option value="ຄະນະເຕັກນິກການແພດ">ເຕັກນິກການແພດ</option>
+                            <option value="ຄະນະສາທາລະນະສຸກສາດ">ສາທາລະນະສຸກສາດ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">5. ຮຽນຢູ່ປີທີ (1-7) <span class="text-rose-500">*</span></label>
+                        <select id="form-year" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="1">ປີທີ 1</option>
+                            <option value="2">ປີທີ 2</option>
+                            <option value="3">ປີທີ 3</option>
+                            <option value="4">ປີທີ 4</option>
+                            <option value="5">ປີທີ 5</option>
+                            <option value="6">ປີທີ 6</option>
+                            <option value="7">ປີທີ 7</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">8. ການຊຳລະຄ່າຫໍພັກ <span class="text-rose-500">*</span></label>
+                        <select id="form-payment" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="paid">ຈ່າຍແລ້ວ (ຊຳລະຄົບ)</option>
+                            <option value="unpaid">ຄ້າງຊຳລະ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">6. ເບີໂທລະສັບຕົນເອງ (8 ຕົວເລກ) <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="form-phone" required maxlength="8" minlength="8" pattern="[0-9]{8}" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 8)" placeholder="ເຊັ່ນ: 55123456" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">7. ເບີໂທລະສັບສຸກເສີນ (8 ຕົວເລກ) <span class="text-rose-500">*</span></label>
+                        <input type="tel" id="form-emergency-phone" required maxlength="8" minlength="8" pattern="[0-9]{8}" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 8)" placeholder="ເຊັ່ນ: 99887766" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeCheckInModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium transition-colors">ຍົກເລີກ</button>
+                    <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium shadow-sm transition-colors">ບັນທຶກເຂົ້າພັກ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ລາຍຊື່ທັງໝົດ & ປະຫວັດການແຈ້ງອອກ -->
+    <div id="all-residents-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <h3 id="report-modal-title" class="text-lg font-bold text-slate-900">ລາຍງານຜູ້ເຂົ້າ-ອອກ</h3>
+                    <div class="flex bg-slate-200/70 p-1 rounded-xl text-xs font-medium">
+                        <button onclick="switchReportTab('active')" id="tab-report-active" class="px-3 py-1 rounded-lg bg-white text-indigo-600 shadow-sm">ກຳລັງພັກຢູ່</button>
+                        <button onclick="switchReportTab('history')" id="tab-report-history" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900">ປະຫວັດແຈ້ງອອກ</button>
+                    </div>
+                </div>
+                <button onclick="closeAllResidentsModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-200/70 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase">
+                                <th class="pb-3 pr-4">ຫ້ອງ</th>
+                                <th class="pb-3 px-4">ຊື່ ແລະ ນາມສະກຸນ</th>
+                                <th class="pb-3 px-4">ຄະນະ / ປີຮຽນ</th>
+                                <th class="pb-3 px-4">ແຂວງ</th>
+                                <th class="pb-3 px-4">ເບີໂທ / ສຸກເສີນ</th>
+                                <th class="pb-3 px-4" id="report-date-col">ວັນທີເຂົ້າພັກ</th>
+                                <th class="pb-3 pl-4 text-right">ສະຖານະການຈ່າຍເງິນ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: ຢືນຢັນການແຈ້ງອອກ -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-rose-600">
+                <div class="p-2.5 bg-rose-50 rounded-full">
+                    <i data-lucide="log-out" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">ຢືນຢັນການແຈ້ງອອກ</h3>
+            </div>
+            <p class="text-sm text-slate-600" id="confirm-message">ທ່ານຕ້ອງການແຈ້ງອອກໃຫ້ຜູ້ພັກຄົນນີ້ແທ້ບໍ່?</p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-medium">ຍົກເລີກ</button>
+                <button id="confirm-yes-btn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-medium">ຢືນຢັນແຈ້ງອອກ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ແຈ້ງເຕືອນຂະໜາດນ້ອຍ (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">ບັນທຶກສຳເລັດ</span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 0. ການຕັ້ງຄ່າຖານຂໍ້ມູນ (Firebase Config)
+        // ==========================================
+        const appId = 'dorm2027-f2fa4';
+        const firebaseConfig = {
+            apiKey: "AIzaSyAq0esLmOI5WoK2Jb3MHIijHDSBMYd799Y",
+            authDomain: "dorm2027-f2fa4.firebaseapp.com",
+            projectId: "dorm2027-f2fa4",
+            storageBucket: "dorm2027-f2fa4.firebasestorage.app",
+            messagingSenderId: "936410962315",
+            appId: "1:936410962315:web:ee88d0ec8aa45762f5778e",
+            measurementId: "G-2N4EW4S6MM"
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isDbReady = false;
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        } catch (e) {
+            console.error("Firebase init error:", e);
+        }
+
+        // ==========================================
+        // 1. ຂໍ້ມູນຫຼັກຂອງລະບົບ (Data & State)
+        // ==========================================
+        function createInitialRooms(prefix, count, defaultCap) {
+            const list = [];
+            for (let i = 1; i <= count; i++) {
+                list.push({
+                    number: `${prefix}${String(i).padStart(2, '0')}`,
+                    capacity: defaultCap
+                });
+            }
+            return list;
+        }
+
+        const DEFAULT_DORMITORIES = [
+            {
+                id: 'd1',
+                name: '1. ຫໍພັກຍິງ ມິດຕະພາບ',
+                shortName: 'ຫໍພັກຍິງ ມິດຕະພາບ',
+                prefix: 'A',
+                rooms: createInitialRooms('A', 30, 5),
+                gender: 'female'
+            },
+            {
+                id: 'd2',
+                name: '2. ຫໍພັກຊາຍ ໂນນຄໍ້',
+                shortName: 'ຫໍພັກຊາຍ ໂນນຄໍ້',
+                prefix: 'B',
+                rooms: createInitialRooms('B', 30, 5),
+                gender: 'male'
+            },
+            {
+                id: 'd3',
+                name: '3. ຫໍພັກຊາຍ ທົ່ງປົ່ງ',
+                shortName: 'ຫໍພັກຊາຍ ທົ່ງປົ່ງ',
+                prefix: 'C',
+                rooms: createInitialRooms('C', 30, 5),
+                gender: 'male'
+            }
+        ];
+
+        let DORMITORIES = JSON.parse(JSON.stringify(DEFAULT_DORMITORIES));
+
+        function getDormTotalCapacity(dorm) {
+            return dorm.rooms.reduce((sum, r) => sum + r.capacity, 0);
+        }
+
+        const INITIAL_OCCUPANTS = [
+            { id: '101', dormId: 'd1', room: 'A01', name: 'ນາງ ສຸດາພອນ ວົງສະຫວັນ', dob: '15/05/1998', province: 'ຫຼວງພະບາງ', faculty: 'ຄະນະແພດສາດ', studyYear: '1', phone: '55123456', emergencyPhone: '55998877', checkInDate: '2026-10-01', paymentStatus: 'paid' },
+            { id: '102', dormId: 'd1', room: 'A01', name: 'ນາງ ແກ້ວຕາ ພົມມະວົງ', dob: '22/08/1999', province: 'ຈຳປາສັກ', faculty: 'ຄະນະພະຍາບານສາດ', studyYear: '2', phone: '77894561', emergencyPhone: '22334411', checkInDate: '2026-10-02', paymentStatus: 'unpaid' },
+            { id: '103', dormId: 'd1', room: 'A02', name: 'ນາງ ຈັນທະລາ ໄຊຍະວົງ', dob: '10/11/1997', province: 'ສະຫວັນນະເຂດ', faculty: 'ຄະນະເພສັຊສາດ', studyYear: '1', phone: '99887766', emergencyPhone: '55443311', checkInDate: '2026-10-05', paymentStatus: 'paid' },
+            { id: '201', dormId: 'd2', room: 'B01', name: 'ທ້າວ ສົມຊາຍ ພັນທະວົງ', dob: '04/03/1996', province: 'ຊຽງຂວາງ', faculty: 'ຄະນະທັນຕະແພດສາດ', studyYear: '2', phone: '55443322', emergencyPhone: '99112233', checkInDate: '2026-09-15', paymentStatus: 'paid' },
+            { id: '202', dormId: 'd2', room: 'B01', name: 'ທ້າວ ບຸນມີ ແກ້ວມະນີ', dob: '19/07/1998', province: 'ອຸດົມໄຊ', faculty: 'ຄະນະເຕັກນິກການແພດ', studyYear: '1', phone: '22334455', emergencyPhone: '77665544', checkInDate: '2026-09-20', paymentStatus: 'unpaid' },
+            { id: '301', dormId: 'd3', room: 'C01', name: 'ທ້າວ ວິໄລພອນ ສີຫາລາດ', dob: '30/12/1997', province: 'ຄຳມ່ວນ', faculty: 'ຄະນະສາທາລະນະສຸກສາດ', studyYear: '3', phone: '56781234', emergencyPhone: '98765432', checkInDate: '2026-10-10', paymentStatus: 'paid' }
+        ];
+
+        const INITIAL_HISTORY = [
+            { id: '99', dormId: 'd1', room: 'A05', name: 'ນາງ ມະນີຈັນ ຄຳພູມີ', dob: '12/02/1996', province: 'ວຽງຈັນ', faculty: 'ຄະນະແພດສາດ', studyYear: '2', phone: '55112233', emergencyPhone: '22113344', checkInDate: '2026-05-01', checkOutDate: '2026-09-30', paymentStatus: 'paid' }
+        ];
+
+        let occupants = [...INITIAL_OCCUPANTS];
+        let checkoutHistory = [...INITIAL_HISTORY];
+
+        let currentDormId = 'd1';
+        let currentFilter = 'all';
+        let selectedRoomForModal = null;
+        let currentReportTab = 'active';
+        let isAuthenticated = false;
+
+        // ຟັງຊັນບັນທຶກຂໍ້ມູນລົງຖານຂໍ້ມູນ Cloud
+        async function saveDormToCloud(dorm) {
+            if (!db || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'dormitories', dorm.id);
+                await setDoc(docRef, {
+                    ...dorm,
+                    roomsJson: JSON.stringify(dorm.rooms)
+                });
+            } catch (err) {
+                console.error("Error saving dorm:", err);
+                showToast('ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຂໍ້ມູນຫໍພັກ');
+            }
+        }
+
+        async function saveOccupantToCloud(person) {
+            if (!db || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'occupants', String(person.id));
+                await setDoc(docRef, { ...person, id: String(person.id) });
+            } catch (err) {
+                console.error("Error saving occupant:", err);
+                showToast('ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຜູ້ເຂົ້າພັກ');
+            }
+        }
+
+        async function deleteOccupantFromCloud(personId) {
+            if (!db || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'occupants', String(personId));
+                await deleteDoc(docRef);
+            } catch (err) {
+                console.error("Error deleting occupant:", err);
+            }
+        }
+
+        async function saveHistoryToCloud(record) {
+            if (!db || !currentUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'checkout_history', String(record.id));
+                await setDoc(docRef, { ...record, id: String(record.id) });
+            } catch (err) {
+                console.error("Error saving history:", err);
+            }
+        }
+
+        // ເລີ່ມຕົ້ນການເຊື່ອມຕໍ່ ແລະ ດຶງຂໍ້ມູນ Real-time
+        async function initCloudSync() {
+            if (!auth || !db) {
+                refreshAllViews();
+                return;
+            }
+
+            try {
+                // ເຊື່ອມຕໍ່ແບບ Anonymous ໂດຍກົງກັບໂປຣເຈັກ Firebase ຂອງທ່ານ
+                await signInAnonymously(auth);
+            } catch (error) {
+                console.error("Auth error:", error);
+                showToast('ກະລຸນາເປີດ Anonymous Auth ໃນ Firebase Console');
+                return;
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (!user) return;
+                currentUser = user;
+
+                // 1. ຕິດຕາມຂໍ້ມູນຫໍພັກ (Dormitories)
+                const dormsCol = collection(db, 'artifacts', appId, 'public', 'data', 'dormitories');
+                onSnapshot(dormsCol, async (snapshot) => {
+                    if (snapshot.empty && !isDbReady) {
+                        for (const d of DEFAULT_DORMITORIES) {
+                            await saveDormToCloud(d);
+                        }
+                    } else {
+                        const cloudDorms = [];
+                        snapshot.forEach(docSnap => {
+                            const data = docSnap.data();
+                            cloudDorms.push({
+                                id: data.id,
+                                name: data.name,
+                                shortName: data.shortName,
+                                prefix: data.prefix,
+                                gender: data.gender,
+                                rooms: data.roomsJson ? JSON.parse(data.roomsJson) : createInitialRooms(data.prefix, 30, 5)
+                            });
+                        });
+                        if (cloudDorms.length > 0) {
+                            cloudDorms.sort((a, b) => a.id.localeCompare(b.id));
+                            DORMITORIES = cloudDorms;
+                        }
+                        refreshAllViews();
+                    }
+                }, (error) => {
+                    console.error("Dorms listener error:", error);
+                });
+
+                // 2. ຕິດຕາມຂໍ້ມູນຜູ້ເຂົ້າພັກປັດຈຸບັນ (Occupants)
+                const occCol = collection(db, 'artifacts', appId, 'public', 'data', 'occupants');
+                onSnapshot(occCol, async (snapshot) => {
+                    if (snapshot.empty && !isDbReady) {
+                        isDbReady = true;
+                        for (const p of INITIAL_OCCUPANTS) {
+                            await saveOccupantToCloud(p);
+                        }
+                    } else {
+                        isDbReady = true;
+                        const list = [];
+                        snapshot.forEach(docSnap => list.push(docSnap.data()));
+                        occupants = list;
+                        refreshAllViews();
+                    }
+                }, (error) => {
+                    console.error("Occupants listener error:", error);
+                });
+
+                // 3. ຕິດຕາມປະຫວັດການແຈ້ງອອກ (Checkout History)
+                const histCol = collection(db, 'artifacts', appId, 'public', 'data', 'checkout_history');
+                onSnapshot(histCol, async (snapshot) => {
+                    if (snapshot.empty) {
+                        for (const h of INITIAL_HISTORY) {
+                            await saveHistoryToCloud(h);
+                        }
+                    } else {
+                        const list = [];
+                        snapshot.forEach(docSnap => list.push(docSnap.data()));
+                        list.sort((a, b) => (b.checkOutDate || '').localeCompare(a.checkOutDate || ''));
+                        checkoutHistory = list;
+                        if (!document.getElementById('all-residents-modal').classList.contains('hidden')) {
+                            renderReportTable();
+                        }
+                    }
+                }, (error) => {
+                    console.error("History listener error:", error);
+                });
+            });
+        }
+
+        function refreshAllViews() {
+            renderLandingCards();
+            updateDashboard();
+            if (selectedRoomForModal) {
+                openRoomModal(selectedRoomForModal);
+            }
+            if (!document.getElementById('all-residents-modal').classList.contains('hidden')) {
+                renderReportTable();
+            }
+        }
+
+        // ==========================================
+        // 2. ຟັງຊັນເລີ່ມຕົ້ນລະບົບ (Initialization)
+        // ==========================================
+        window.onload = function() {
+            populateDobDatalists();
+            updateAuthUI();
+            renderLandingCards();
+            updateDashboard();
+            lucide.createIcons();
+            initCloudSync();
+        };
+
+        function populateDobDatalists() {
+            const daysList = document.getElementById('dob-days');
+            const monthsList = document.getElementById('dob-months');
+            const yearsList = document.getElementById('dob-years');
+
+            if (daysList) {
+                let dHtml = '';
+                for (let d = 1; d <= 31; d++) {
+                    dHtml += `<option value="${String(d).padStart(2, '0')}">`;
+                }
+                daysList.innerHTML = dHtml;
+            }
+
+            if (monthsList) {
+                const monthNames = [
+                    '01 - ມັງກອນ', '02 - ກຸມພາ', '03 - ມີນາ', '04 - ເມສາ',
+                    '05 - ພຶດສະພາ', '06 - ມິຖຸນາ', '07 - ກໍລະກົດ', '08 - ສິງຫາ',
+                    '09 - ກັນຍາ', '10 - ຕຸລາ', '11 - ພະຈິກ', '12 - ທັນວາ'
+                ];
+                monthsList.innerHTML = monthNames.map((m, idx) => `<option value="${String(idx + 1).padStart(2, '0')}">${m}</option>`).join('');
+            }
+
+            if (yearsList) {
+                let yHtml = '';
+                const currentYear = new Date().getFullYear();
+                for (let y = currentYear - 16; y >= 1960; y--) {
+                    yHtml += `<option value="${y}">`;
+                }
+                yearsList.innerHTML = yHtml;
+            }
+        }
+
+        // ==========================================
+        // 2.5 ລະບົບ Login / Logout ແລະ ກວດສອບສິດ
+        // ==========================================
+        function openLoginModal() {
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('login-username').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-username').value.trim();
+            const pass = document.getElementById('login-password').value.trim();
+
+            if (user === 'admin' && pass === '1234') {
+                isAuthenticated = true;
+                closeLoginModal();
+                updateAuthUI();
+                updateDashboard();
+                if (selectedRoomForModal) {
+                    openRoomModal(selectedRoomForModal);
+                }
+                showToast('ເຂົ້າສູ່ລະບົບຜູ້ດູແລສຳເລັດ! ສາມາດແກ້ໄຂຂໍ້ມູນໄດ້ແລ້ວ');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            isAuthenticated = false;
+            updateAuthUI();
+            updateDashboard();
+            if (selectedRoomForModal) {
+                openRoomModal(selectedRoomForModal);
+            }
+            showToast('ອອກຈາກລະບົບແລ້ວ (ປ່ຽນເປັນໂໝດເບິ່ງຂໍ້ມູນ)');
+        }
+
+        function requireAuth() {
+            if (!isAuthenticated) {
+                showToast('ກະລຸນາເຂົ້າສູ່ລະບົບ (Login) ກ່ອນແກ້ໄຂຂໍ້ມູນ');
+                openLoginModal();
+                return false;
+            }
+            return true;
+        }
+
+        function updateAuthUI() {
+            const landingAuthBar = document.getElementById('landing-auth-bar');
+            const roleBadge = document.getElementById('role-badge');
+            const adminRoomControls = document.getElementById('admin-room-controls');
+            const adminCheckinBtn = document.getElementById('admin-checkin-btn');
+            const dashLoginBtn = document.getElementById('dashboard-login-btn');
+            const dashLogoutBtn = document.getElementById('dashboard-logout-btn');
+
+            if (isAuthenticated) {
+                if (landingAuthBar) {
+                    landingAuthBar.innerHTML = `
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-semibold">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>ເຂົ້າສູ່ລະບົບແລ້ວ (Admin)</span>
+                        </span>
+                        <button onclick="handleLogout()" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 rounded-xl text-xs font-semibold shadow-sm transition-colors">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>ອອກຈາກລະບົບ</span>
+                        </button>
+                    `;
+                }
+                roleBadge.textContent = 'ຜູ້ດູແລລະບົບ (ແກ້ໄຂໄດ້)';
+                roleBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                
+                adminRoomControls.classList.remove('hidden');
+                adminRoomControls.classList.add('flex');
+                adminCheckinBtn.classList.remove('hidden');
+                adminCheckinBtn.classList.add('flex');
+                dashLoginBtn.classList.add('hidden');
+                dashLogoutBtn.classList.remove('hidden');
+                dashLogoutBtn.classList.add('flex');
+            } else {
+                if (landingAuthBar) {
+                    landingAuthBar.innerHTML = `
+                        <button onclick="openLoginModal()" class="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 hover:border-indigo-300 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            <span>ເຂົ້າສູ່ລະບົບຜູ້ດູແລ (Admin Login)</span>
+                        </button>
+                    `;
+                }
+                roleBadge.textContent = 'ໂໝດເບິ່ງຂໍ້ມູນຢ່າງດຽວ';
+                roleBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+
+                adminRoomControls.classList.add('hidden');
+                adminRoomControls.classList.remove('flex');
+                adminCheckinBtn.classList.add('hidden');
+                adminCheckinBtn.classList.remove('flex');
+                dashLoginBtn.classList.remove('hidden');
+                dashLogoutBtn.classList.add('hidden');
+                dashLogoutBtn.classList.remove('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function selectDormFromLanding(dormId) {
+            currentDormId = dormId;
+            currentFilter = 'all';
+            
+            document.getElementById('landing-page').classList.add('hidden');
+            const dashboard = document.getElementById('dashboard-view');
+            dashboard.classList.remove('hidden');
+            dashboard.classList.add('flex');
+            
+            setFilter('all');
+            updateDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBackToHome() {
+            const dashboard = document.getElementById('dashboard-view');
+            dashboard.classList.add('hidden');
+            dashboard.classList.remove('flex');
+            
+            document.getElementById('landing-page').classList.remove('hidden');
+            renderLandingCards();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setFilter(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById(`filter-${filterType}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+                activeBtn.classList.add('bg-indigo-600', 'text-white');
+            }
+            renderRooms();
+        }
+
+        function updateDashboard() {
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            const dormOccupants = occupants.filter(o => o.dormId === currentDormId);
+            
+            const totalCap = getDormTotalCapacity(dorm);
+            const occupiedCount = dormOccupants.length;
+            const availableCount = totalCap - occupiedCount;
+            const paidCount = dormOccupants.filter(o => o.paymentStatus === 'paid').length;
+            const unpaidCount = dormOccupants.filter(o => o.paymentStatus === 'unpaid').length;
+
+            document.getElementById('stat-total-rooms').textContent = dorm.rooms.length;
+            document.getElementById('stat-total-capacity').textContent = `ຫ້ອງ (ລວມ ${totalCap} ຕຽງ)`;
+            document.getElementById('filter-all').textContent = `ທັງໝົດ (${dorm.rooms.length})`;
+            document.getElementById('stat-occupied-beds').textContent = occupiedCount;
+            document.getElementById('stat-available-beds').textContent = `/ ວ່າງ ${availableCount} ຕຽງ`;
+            document.getElementById('stat-paid-count').textContent = paidCount;
+            document.getElementById('stat-unpaid-count').textContent = unpaidCount;
+            document.getElementById('header-dorm-name').textContent = dorm.name;
+            document.getElementById('current-dorm-title').textContent = `ລາຍການຫ້ອງພັກ: ${dorm.name}`;
+
+            renderRooms();
+        }
+
+        // ==========================================
+        // 3.5 ຟັງຊັນເພີ່ມ / ລົບ ຫ້ອງພັກ ແລະ ຕຽງນອນ
+        // ==========================================
+        async function addRoomToDorm() {
+            if (!requireAuth()) return;
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            if (!dorm) return;
+
+            let maxNum = 0;
+            dorm.rooms.forEach(r => {
+                const numPart = parseInt(r.number.replace(dorm.prefix, ''), 10);
+                if (!isNaN(numPart) && numPart > maxNum) maxNum = numPart;
+            });
+
+            const nextNum = maxNum + 1;
+            const newRoomNumber = `${dorm.prefix}${String(nextNum).padStart(2, '0')}`;
+            dorm.rooms.push({ number: newRoomNumber, capacity: 5 });
+
+            await saveDormToCloud(dorm);
+            renderLandingCards();
+            updateDashboard();
+            showToast(`ເພີ່ມຫ້ອງ ${newRoomNumber} (5 ຕຽງ) ສຳເລັດ!`);
+        }
+
+        async function removeLastRoomFromDorm() {
+            if (!requireAuth()) return;
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            if (!dorm || dorm.rooms.length === 0) {
+                showToast('ບໍ່ມີຫ້ອງໃຫ້ລົບແລ້ວ');
+                return;
+            }
+
+            const lastRoom = dorm.rooms[dorm.rooms.length - 1];
+            const hasOccupants = occupants.some(o => o.dormId === currentDormId && o.room === lastRoom.number);
+
+            if (hasOccupants) {
+                showToast(`ບໍ່ສາມາດລົບຫ້ອງ ${lastRoom.number} ໄດ້ ເພາະຍັງມີຜູ້ພັກອາໄສຢູ່!`);
+                return;
+            }
+
+            dorm.rooms.pop();
+            await saveDormToCloud(dorm);
+            renderLandingCards();
+            updateDashboard();
+            showToast(`ລົບຫ້ອງ ${lastRoom.number} ອອກແລ້ວ`);
+        }
+
+        async function adjustRoomBeds(delta) {
+            if (!requireAuth()) return;
+            if (!selectedRoomForModal) return;
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            const roomObj = dorm.rooms.find(r => r.number === selectedRoomForModal);
+            if (!roomObj) return;
+
+            const currentOccupantsCount = occupants.filter(o => o.dormId === currentDormId && o.room === selectedRoomForModal).length;
+            const newCapacity = roomObj.capacity + delta;
+
+            if (newCapacity < 1) {
+                showToast('ແຕ່ລະຫ້ອງຕ້ອງມີຢ່າງໜ້ອຍ 1 ຕຽງ');
+                return;
+            }
+
+            if (newCapacity < currentOccupantsCount) {
+                showToast(`ບໍ່ສາມາດລົບຕຽງໄດ້ ເພາະມີຜູ້ພັກຢູ່ ${currentOccupantsCount} ຄົນ`);
+                return;
+            }
+
+            roomObj.capacity = newCapacity;
+            await saveDormToCloud(dorm);
+            renderLandingCards();
+            updateDashboard();
+            openRoomModal(selectedRoomForModal);
+            showToast(`${delta > 0 ? 'ເພີ່ມຕຽງ' : 'ລົບຕຽງ'}ໃນຫ້ອງ ${selectedRoomForModal} (ປັດຈຸບັນ ${newCapacity} ຕຽງ)`);
+        }
+
+        // ==========================================
+        // 4. ການສະແດງຜົນລາຍການຫ້ອງ ແບບ List (Render Rooms)
+        // ==========================================
+        function renderRooms() {
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            const grid = document.getElementById('rooms-grid');
+            
+            let html = '';
+
+            for (let i = 0; i < dorm.rooms.length; i++) {
+                const roomObj = dorm.rooms[i];
+                const roomNumber = roomObj.number;
+                const roomOccupants = occupants.filter(o => o.dormId === currentDormId && o.room === roomNumber);
+                const count = roomOccupants.length;
+                const max = roomObj.capacity;
+                const hasUnpaid = roomOccupants.some(o => o.paymentStatus === 'unpaid');
+
+                if (currentFilter === 'available' && count >= max) continue;
+                if (currentFilter === 'full' && count < max) continue;
+                if (currentFilter === 'unpaid' && !hasUnpaid) continue;
+
+                let statusColor = 'border-slate-200 hover:border-indigo-400';
+                let badgeHtml = `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600">ວ່າງ ${max - count}/${max} ຕຽງ</span>`;
+                
+                if (count >= max) {
+                    statusColor = 'border-slate-300 bg-slate-50/70 hover:border-slate-400';
+                    badgeHtml = `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">ເຕັມ ${count}/${max}</span>`;
+                } else if (count > 0) {
+                    statusColor = 'border-amber-200/80 hover:border-indigo-400';
+                }
+
+                let bedsDots = '';
+                for (let b = 0; b < max; b++) {
+                    if (b < count) {
+                        const isPaid = roomOccupants[b].paymentStatus === 'paid';
+                        bedsDots += `<span class="w-2.5 h-2.5 rounded-full ${isPaid ? 'bg-teal-500' : 'bg-rose-500'}" title="${roomOccupants[b].name} (${isPaid ? 'ຈ່າຍແລ້ວ' : 'ຄ້າງຊຳລະ'})"></span>`;
+                    } else {
+                        bedsDots += `<span class="w-2.5 h-2.5 rounded-full bg-slate-200" title="ຕຽງວ່າງ"></span>`;
+                    }
+                }
+
+                const namesListHtml = count === 0 
+                    ? `<span class="text-xs text-slate-400 italic">ຍັງບໍ່ມີຜູ້ເຂົ້າພັກ</span>`
+                    : `<ul class="flex flex-col gap-1.5 w-full">
+                        ${roomOccupants.map((o, idx) => `
+                            <li class="flex items-center justify-between gap-2 text-xs px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="w-4 h-4 rounded-full bg-indigo-100 text-indigo-700 text-[10px] font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                    <span class="font-medium truncate">${o.name}</span>
+                                    <span class="text-slate-400 hidden sm:inline">(${o.phone})</span>
+                                </div>
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md flex-shrink-0 ${o.paymentStatus === 'paid' ? 'bg-teal-100/70 text-teal-700' : 'bg-rose-100/70 text-rose-700'}">
+                                    ${o.paymentStatus === 'paid' ? 'ຈ່າຍແລ້ວ' : 'ຄ້າງຊຳລະ'}
+                                </span>
+                            </li>
+                        `).join('')}
+                       </ul>`;
+
+                html += `
+                    <div onclick="openRoomModal('${roomNumber}')" 
+                        class="bg-white p-4 rounded-2xl border ${statusColor} shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col lg:flex-row lg:items-start justify-between gap-4 group">
+                        
+                        <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-5 flex-1 min-w-0">
+                            <div class="flex items-center justify-between sm:flex-col sm:items-start gap-2 flex-shrink-0 pt-0.5">
+                                <span class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                                    ຫ້ອງ ${roomNumber}
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    ${bedsDots}
+                                </div>
+                            </div>
+
+                            <div class="hidden sm:block self-stretch w-[1px] bg-slate-200 flex-shrink-0"></div>
+
+                            <div class="flex-1 min-w-0 w-full">
+                                ${namesListHtml}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between lg:justify-end gap-3 pt-2.5 lg:pt-0.5 border-t lg:border-t-0 border-slate-100 flex-shrink-0">
+                            <div class="flex items-center gap-2">
+                                ${hasUnpaid 
+                                    ? `<span class="text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full text-xs font-semibold flex items-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> ຄ້າງຊຳລະ</span>` 
+                                    : (count > 0 ? `<span class="text-teal-600 bg-teal-50 px-2.5 py-0.5 rounded-full text-xs font-medium">ຊຳລະຄົບ</span>` : '')
+                                }
+                                ${badgeHtml}
+                            </div>
+                            <span class="text-xs text-indigo-600 font-semibold group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                                <span>${isAuthenticated ? 'ຈັດການ' : 'ເບິ່ງລາຍລະອຽດ'}</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (html === '') {
+                html = `
+                    <div class="py-12 text-center bg-white rounded-2xl border border-slate-200">
+                        <i data-lucide="inbox" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+                        <p class="text-slate-500 text-sm">ບໍ່ພົບຂໍ້ມູນຫ້ອງພັກທີ່ກົງກັບຕົວກັ່ນຕອງ</p>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 3. ການສະແດງຜົນໜ້າທຳອິດ (Landing Cards)
+        // ==========================================
+        function renderLandingCards() {
+            const container = document.getElementById('landing-dorm-cards');
+            if (!container) return;
+
+            container.innerHTML = DORMITORIES.map((dorm, idx) => {
+                const dormOccupants = occupants.filter(o => o.dormId === dorm.id);
+                const totalCap = getDormTotalCapacity(dorm);
+                const availableBeds = totalCap - dormOccupants.length;
+                const unpaidCount = dormOccupants.filter(o => o.paymentStatus === 'unpaid').length;
+                const isFemale = dorm.gender === 'female';
+
+                return `
+                    <div onclick="selectDormFromLanding('${dorm.id}')" 
+                        class="group bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4">
+                        
+                        <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                            <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center ${isFemale ? 'bg-pink-50 text-pink-600' : 'bg-blue-50 text-blue-600'} group-hover:scale-105 transition-transform">
+                                <i data-lucide="building-2" class="w-6 h-6"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 mb-0.5">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isFemale ? 'bg-pink-50 text-pink-600' : 'bg-blue-50 text-blue-600'}">
+                                        0${idx + 1} • ${isFemale ? 'ຫໍພັກຍິງ' : 'ຫໍພັກຊາຍ'}
+                                    </span>
+                                    ${unpaidCount > 0 ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-600">ຄ້າງຊຳລະ ${unpaidCount} ຄົນ</span>` : ''}
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
+                                    ${dorm.shortName}
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    ${dorm.rooms.length} ຫ້ອງ • ພັກຢູ່ <strong class="text-slate-700">${dormOccupants.length}/${totalCap}</strong> ຄົນ • ວ່າງ <strong class="text-emerald-600">${availableBeds}</strong> ຕຽງ
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span class="hidden sm:inline text-xs font-semibold text-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity">ເຂົ້າຈັດການ</span>
+                            <div class="w-9 h-9 rounded-xl bg-slate-50 group-hover:bg-indigo-600 text-slate-400 group-hover:text-white flex items-center justify-center transition-colors">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. ການຈັດການລາຍລະອຽດຫ້ອງພັກ (Room Modal)
+        // ==========================================
+        function openRoomModal(roomNumber) {
+            selectedRoomForModal = roomNumber;
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            const roomObj = dorm.rooms.find(r => r.number === roomNumber);
+            if (!roomObj) return;
+
+            const roomOccupants = occupants.filter(o => o.dormId === currentDormId && o.room === roomNumber);
+            const count = roomOccupants.length;
+            const max = roomObj.capacity;
+
+            document.getElementById('modal-dorm-name').textContent = dorm.name;
+            document.getElementById('modal-room-title').textContent = `ຫ້ອງ ${roomNumber}`;
+            document.getElementById('modal-room-badge').textContent = `${count}/${max} ຄົນ`;
+            document.getElementById('modal-room-capacity').textContent = max;
+
+            const bedControls = document.getElementById('modal-bed-controls');
+            const addBtn = document.getElementById('modal-add-btn');
+            if (isAuthenticated) {
+                bedControls.classList.remove('hidden');
+                bedControls.classList.add('flex');
+                addBtn.classList.remove('hidden');
+                addBtn.classList.add('flex');
+                if (count >= max) {
+                    addBtn.disabled = true;
+                    addBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else {
+                    addBtn.disabled = false;
+                    addBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            } else {
+                bedControls.classList.add('hidden');
+                bedControls.classList.remove('flex');
+                addBtn.classList.add('hidden');
+                addBtn.classList.remove('flex');
+            }
+
+            const listContainer = document.getElementById('modal-occupants-list');
+            if (count === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                        <p class="text-sm text-slate-500">ຫ້ອງນີ້ຍັງວ່າງຢູ່ (ສາມາດຮັບໄດ້ ${max} ຄົນ)</p>
+                    </div>
+                `;
+            } else {
+                listContainer.innerHTML = roomOccupants.map((person, idx) => {
+                    const isPaid = person.paymentStatus === 'paid';
+                    const actionHtml = isAuthenticated 
+                        ? `
+                            <button onclick="togglePaymentStatus('${person.id}')" 
+                                class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                                    isPaid 
+                                    ? 'bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200' 
+                                    : 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
+                                }">
+                                <i data-lucide="${isPaid ? 'check-circle-2' : 'clock'}" class="w-3.5 h-3.5"></i>
+                                <span>${isPaid ? 'ຈ່າຍແລ້ວ' : 'ຄ້າງຊຳລະ (ກົດເພື່ອຈ່າຍ)'}</span>
+                            </button>
+
+                            <button onclick="confirmCheckOut('${person.id}', '${person.name}')" title="ແຈ້ງອອກຈາກຫ້ອງ"
+                                class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                            </button>
+                        `
+                        : `
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 ${
+                                isPaid 
+                                ? 'bg-teal-50 text-teal-700 border border-teal-200' 
+                                : 'bg-rose-50 text-rose-700 border border-rose-200'
+                            }">
+                                <i data-lucide="${isPaid ? 'check-circle-2' : 'clock'}" class="w-3.5 h-3.5"></i>
+                                <span>${isPaid ? 'ຈ່າຍແລ້ວ' : 'ຄ້າງຊຳລະ'}</span>
+                            </span>
+                        `;
+
+                    return `
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                                    <span class="font-bold text-slate-900 text-sm">${person.name}</span>
+                                    ${person.studyYear ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-semibold">ປີທີ ${person.studyYear}</span>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 pl-7">
+                                    ${person.faculty ? `<span class="flex items-center gap-1"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-indigo-500"></i> ${person.faculty}</span>` : ''}
+                                    ${person.province ? `<span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i> ແຂວງ${person.province}</span>` : ''}
+                                    ${person.dob ? `<span class="flex items-center gap-1"><i data-lucide="cake" class="w-3.5 h-3.5 text-slate-400"></i> ວັນເກີດ: ${person.dob}</span>` : ''}
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 pl-7">
+                                    <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3 h-3"></i> ເບີໂທ: <strong class="text-slate-700">${person.phone}</strong></span>
+                                    ${person.emergencyPhone ? `<span class="flex items-center gap-1"><i data-lucide="phone-call" class="w-3 h-3 text-rose-500"></i> ສຸກເສີນ: <strong class="text-slate-700">${person.emergencyPhone}</strong></span>` : ''}
+                                    <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> ເຂົ້າ: ${formatDate(person.checkInDate)}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 pl-7 sm:pl-0 flex-shrink-0">
+                                ${actionHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const modal = document.getElementById('room-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeRoomModal() {
+            const modal = document.getElementById('room-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            selectedRoomForModal = null;
+        }
+
+        async function togglePaymentStatus(personId) {
+            if (!requireAuth()) return;
+            const person = occupants.find(o => String(o.id) === String(personId));
+            if (!person) return;
+
+            person.paymentStatus = person.paymentStatus === 'paid' ? 'unpaid' : 'paid';
+            await saveOccupantToCloud(person);
+            
+            showToast(`ອັບເດດສະຖານະການຈ່າຍເງິນຂອງ ${person.name} ແລ້ວ`);
+            openRoomModal(selectedRoomForModal);
+            updateDashboard();
+        }
+
+        // ==========================================
+        // 6. ການເພີ່ມຜູ້ເຂົ້າພັກໃໝ່ (Check-in)
+        // ==========================================
+        function openCheckInModal(preselectDorm = null, preselectRoom = null) {
+            if (!requireAuth()) return;
+            const targetDormId = preselectDorm || currentDormId;
+            const dorm = DORMITORIES.find(d => d.id === targetDormId);
+            document.getElementById('form-dorm').value = targetDormId;
+            document.getElementById('form-dorm-display').textContent = dorm ? dorm.name : '';
+            
+            updateFormRoomOptions(preselectRoom);
+            
+            document.getElementById('form-name').value = '';
+            document.getElementById('form-dob-day').value = '';
+            document.getElementById('form-dob-month').value = '';
+            document.getElementById('form-dob-year').value = '';
+            document.getElementById('form-province').value = '';
+            document.getElementById('form-faculty').value = '';
+            document.getElementById('form-year').value = '1';
+            document.getElementById('form-phone').value = '';
+            document.getElementById('form-emergency-phone').value = '';
+            document.getElementById('form-payment').value = 'paid';
+
+            const modal = document.getElementById('checkin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openCheckInForCurrentRoom() {
+            openCheckInModal(currentDormId, selectedRoomForModal);
+        }
+
+        function closeCheckInModal() {
+            const modal = document.getElementById('checkin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateFormRoomOptions(preselectRoom = null) {
+            const dormId = document.getElementById('form-dorm').value;
+            const dorm = DORMITORIES.find(d => d.id === dormId);
+            const roomSelect = document.getElementById('form-room');
+            
+            let optionsHtml = '';
+            for (let i = 0; i < dorm.rooms.length; i++) {
+                const roomObj = dorm.rooms[i];
+                const roomNum = roomObj.number;
+                const count = occupants.filter(o => o.dormId === dormId && o.room === roomNum).length;
+                
+                if (count < roomObj.capacity) {
+                    const selected = (preselectRoom === roomNum) ? 'selected' : '';
+                    optionsHtml += `<option value="${roomNum}" ${selected}>ຫ້ອງ ${roomNum} (ວ່າງ ${roomObj.capacity - count}/${roomObj.capacity} ຕຽງ)</option>`;
+                }
+            }
+
+            if (optionsHtml === '') {
+                optionsHtml = `<option value="" disabled>ຫໍພັກນີ້ເຕັມທຸກຫ້ອງແລ້ວ</option>`;
+            }
+            roomSelect.innerHTML = optionsHtml;
+        }
+
+        async function handleCheckInSubmit(e) {
+            e.preventDefault();
+            if (!requireAuth()) return;
+            
+            const dormId = document.getElementById('form-dorm').value;
+            const roomNumber = document.getElementById('form-room').value;
+            const name = document.getElementById('form-name').value.trim();
+            const dobDay = document.getElementById('form-dob-day').value.trim().padStart(2, '0');
+            const dobMonth = document.getElementById('form-dob-month').value.trim();
+            const dobYear = document.getElementById('form-dob-year').value.trim();
+            const dob = `${dobDay}/${dobMonth}/${dobYear}`;
+            const province = document.getElementById('form-province').value;
+            const faculty = document.getElementById('form-faculty').value;
+            const studyYear = document.getElementById('form-year').value;
+            const phone = document.getElementById('form-phone').value.trim();
+            const emergencyPhone = document.getElementById('form-emergency-phone').value.trim();
+            const paymentStatus = document.getElementById('form-payment').value;
+            const checkInDate = new Date().toISOString().split('T')[0];
+
+            if (!roomNumber) return;
+
+            const newOccupant = {
+                id: String(Date.now()),
+                dormId,
+                room: roomNumber,
+                name,
+                dob,
+                province,
+                faculty,
+                studyYear,
+                phone,
+                emergencyPhone,
+                checkInDate,
+                paymentStatus
+            };
+
+            occupants.push(newOccupant);
+            await saveOccupantToCloud(newOccupant);
+            
+            closeCheckInModal();
+            currentDormId = dormId;
+            renderLandingCards();
+            updateDashboard();
+            
+            if (selectedRoomForModal === roomNumber) {
+                openRoomModal(roomNumber);
+            }
+
+            showToast(`ບັນທຶກ ${name} ເຂົ້າພັກສຳເລັດ!`);
+        }
+
+        // ==========================================
+        // 7. ການແຈ້ງອອກ (Check-out)
+        // ==========================================
+        function confirmCheckOut(personId, personName) {
+            if (!requireAuth()) return;
+            document.getElementById('confirm-message').textContent = `ທ່ານຕ້ອງການແຈ້ງອອກໃຫ້ "${personName}" ອອກຈາກຫ້ອງພັກແທ້ບໍ່?`;
+            
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = function() {
+                executeCheckOut(personId);
+            };
+
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function executeCheckOut(personId) {
+            if (!requireAuth()) return;
+            const index = occupants.findIndex(o => String(o.id) === String(personId));
+            if (index === -1) return;
+
+            const person = occupants[index];
+            const today = new Date().toISOString().split('T')[0];
+            const historyRecord = {
+                ...person,
+                id: String(person.id),
+                checkOutDate: today
+            };
+            checkoutHistory.unshift(historyRecord);
+
+            occupants.splice(index, 1);
+
+            await saveHistoryToCloud(historyRecord);
+            await deleteOccupantFromCloud(person.id);
+
+            closeConfirmModal();
+            renderLandingCards();
+            updateDashboard();
+            
+            if (selectedRoomForModal) {
+                openRoomModal(selectedRoomForModal);
+            }
+
+            showToast(`ແຈ້ງອອກ ${person.name} ສຳເລັດ`);
+        }
+
+        // ==========================================
+        // 8. ລາຍງານລາຍຊື່ທັງໝົດ ແລະ ປະຫວັດ (Reports)
+        // ==========================================
+        function openAllResidentsModal() {
+            const dorm = DORMITORIES.find(d => d.id === currentDormId);
+            document.getElementById('report-modal-title').textContent = `ລາຍງານຜູ້ເຂົ້າ-ອອກ (${dorm ? dorm.shortName : ''})`;
+            switchReportTab('active');
+            const modal = document.getElementById('all-residents-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAllResidentsModal() {
+            const modal = document.getElementById('all-residents-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchReportTab(tab) {
+            currentReportTab = tab;
+            const activeBtn = document.getElementById('tab-report-active');
+            const historyBtn = document.getElementById('tab-report-history');
+
+            if (tab === 'active') {
+                activeBtn.className = 'px-3 py-1 rounded-lg bg-white text-indigo-600 shadow-sm';
+                historyBtn.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900';
+                document.getElementById('report-date-col').textContent = 'ວັນທີເຂົ້າພັກ';
+            } else {
+                historyBtn.className = 'px-3 py-1 rounded-lg bg-white text-indigo-600 shadow-sm';
+                activeBtn.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900';
+                document.getElementById('report-date-col').textContent = 'ວັນທີເຂົ້າ - ວັນທີອອກ';
+            }
+
+            renderReportTable();
+        }
+
+        function renderReportTable() {
+            const tbody = document.getElementById('report-table-body');
+            const dataList = (currentReportTab === 'active' ? occupants : checkoutHistory)
+                .filter(item => item.dormId === currentDormId);
+
+            if (dataList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ຍັງບໍ່ມີຂໍ້ມູນໃນລາຍການນີ້</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = dataList.map(item => {
+                const isPaid = item.paymentStatus === 'paid';
+                const dateText = currentReportTab === 'active' 
+                    ? formatDate(item.checkInDate) 
+                    : `${formatDate(item.checkInDate)} → ${formatDate(item.checkOutDate)}`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-3 pr-4">
+                            <div class="font-bold text-slate-900">ຫ້ອງ ${item.room}</div>
+                        </td>
+                        <td class="py-3 px-4">
+                            <div class="font-medium text-slate-800">${item.name}</div>
+                            ${item.dob ? `<div class="text-[11px] text-slate-400">ເກີດ: ${item.dob}</div>` : ''}
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="text-slate-700 font-medium">${item.faculty || '-'}</div>
+                            ${item.studyYear ? `<div class="text-indigo-600">ປີທີ ${item.studyYear}</div>` : ''}
+                        </td>
+                        <td class="py-3 px-4 text-slate-600 text-xs">${item.province || '-'}</td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="text-slate-700 font-medium">${item.phone}</div>
+                            ${item.emergencyPhone ? `<div class="text-rose-500 text-[11px]">ສຸກເສີນ: ${item.emergencyPhone}</div>` : ''}
+                        </td>
+                        <td class="py-3 px-4 text-slate-600 text-xs">${dateText}</td>
+                        <td class="py-3 pl-4 text-right">
+                            ${currentReportTab === 'active' 
+                                ? `<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold ${isPaid ? 'bg-teal-50 text-teal-700' : 'bg-rose-50 text-rose-700'}">${isPaid ? 'ຈ່າຍແລ້ວ' : 'ຄ້າງຊຳລະ'}</span>`
+                                : `<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">ແຈ້ງອອກແລ້ວ</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 9. ຟັງຊັນຊ່ວຍເຫຼືອ (Utilities)
+        // ==========================================
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.openLoginModal = openLoginModal;
+        window.closeLoginModal = closeLoginModal;
+        window.handleLoginSubmit = handleLoginSubmit;
+        window.handleLogout = handleLogout;
+        window.selectDormFromLanding = selectDormFromLanding;
+        window.goBackToHome = goBackToHome;
+        window.setFilter = setFilter;
+        window.addRoomToDorm = addRoomToDorm;
+        window.removeLastRoomFromDorm = removeLastRoomFromDorm;
+        window.adjustRoomBeds = adjustRoomBeds;
+        window.openRoomModal = openRoomModal;
+        window.closeRoomModal = closeRoomModal;
+        window.togglePaymentStatus = togglePaymentStatus;
+        window.openCheckInModal = openCheckInModal;
+        window.openCheckInForCurrentRoom = openCheckInForCurrentRoom;
+        window.closeCheckInModal = closeCheckInModal;
+        window.handleCheckInSubmit = handleCheckInSubmit;
+        window.confirmCheckOut = confirmCheckOut;
+        window.closeConfirmModal = closeConfirmModal;
+        window.openAllResidentsModal = openAllResidentsModal;
+        window.closeAllResidentsModal = closeAllResidentsModal;
+        window.switchReportTab = switchReportTab;
+    </script>
+</body>
+</html>
